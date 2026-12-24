@@ -1,6 +1,6 @@
 <div align="center">
 
-# 📦 StokAja! — Backend API
+# 📦 StokAja! Backend API
 
 **RESTful API backend for the StokAja! inventory management & POS application**
 
@@ -37,18 +37,18 @@ Built with Node.js, Express.js, and MongoDB Atlas. Handles products, transaction
 
 ## Key Features
 
-- **JWT Authentication (Dual Token)** — Register, login, refresh token, and logout. Short-lived access token (15 minutes) + long-lived refresh token (7 days).
-- **Product Management (CRUD)** — Add, edit, and delete products with automatic image upload to **Cloudinary** (old images are deleted automatically when replaced).
-- **Raw Material Management (CRUD)** — Manage raw material stock with cost price, selling price, and image upload to Cloudinary.
-- **Transaction System (POS)** — Checkout supports products **and** raw materials in a single transaction. Stock is deducted atomically.
-- **Profile Management** — Update name, email, password, and **upload a profile photo to Cloudinary**. Multiple shipping addresses (CRUD).
-- **Admin Dashboard** — Summary statistics (total products, users, today's transactions, low stock).
-- **Reports & Charts** — Profit reports with date filters, daily revenue charts, per-product reports.
-- **Data Export** — Export reports to Excel (`.xlsx`) and generate a PDF receipt per transaction.
-- **Real-time Live Chat** — Customer ↔ admin chat via Socket.io with message history, contact list, and read status.
-- **Password Reset** — Forgot & reset password via email (Nodemailer + Gmail).
-- **Role-Based Access** — 3 roles: `admin`, `kasir`, `pelanggan`. Every endpoint has access restrictions based on role.
-- **Layered Security** — Helmet, multi-origin CORS, Rate Limiting, input validation, bcrypt password hashing.
+- **JWT Authentication (Dual Token)**: Register, login, refresh token, and logout. Short-lived access token (15 minutes) + long-lived refresh token (7 days).
+- **Product Management (CRUD)**: Add, edit, and delete products with automatic image upload to **Cloudinary** (old images are deleted automatically when replaced).
+- **Raw Material Management (CRUD)**: Manage raw material stock with cost price, selling price, and image upload to Cloudinary.
+- **Transaction System (POS)**: Checkout supports products **and** raw materials in a single transaction. Stock is deducted atomically.
+- **Profile Management**: Update name, email, password, and **upload a profile photo to Cloudinary**. Multiple shipping addresses (CRUD).
+- **Admin Dashboard**: Summary statistics (total products, users, today's transactions, low stock).
+- **Reports & Charts**: Profit reports with date filters, daily revenue charts, per-product reports.
+- **Data Export**: Export reports to Excel (`.xlsx`) and generate a PDF receipt per transaction.
+- **Real-time Live Chat**: Customer ↔ admin chat via Socket.io with message history, contact list, and read status.
+- **Password Reset**: Forgot & reset password via email (Nodemailer + Gmail).
+- **Role-Based Access**: 3 roles (`admin`, `kasir`, `pelanggan`). Every endpoint has access restrictions based on role.
+- **Layered Security**: Helmet, multi-origin CORS, Rate Limiting, input validation, bcrypt password hashing.
 
 ---
 
@@ -126,10 +126,10 @@ stokaja-backend/
 
 ## Prerequisites
 
-- **Node.js** version 18+ — [Download](https://nodejs.org)
+- **Node.js** version 18+ ([Download](https://nodejs.org))
 - **npm** version 9+
-- **MongoDB Atlas account** (free) — [Sign up](https://www.mongodb.com/cloud/atlas/register)
-- **Cloudinary account** (free) — [Sign up](https://cloudinary.com/users/register_free)
+- **MongoDB Atlas account** (free, [Sign up](https://www.mongodb.com/cloud/atlas/register))
+- **Cloudinary account** (free, [Sign up](https://cloudinary.com/users/register_free))
 
 ---
 
@@ -196,7 +196,7 @@ JWT_REFRESH_SECRET=<different_random_string_min_32_characters>
 JWT_REFRESH_EXPIRES_IN=7d
 
 # ==============================================
-# CORS — Allowed frontend URLs (comma-separated)
+# CORS: Allowed frontend URLs (comma-separated)
 # ==============================================
 CORS_ORIGIN=http://localhost:3000,http://localhost:3001
 
@@ -262,7 +262,7 @@ Authorization: Bearer <access_token>
 | `POST` | `/forgot-password` | Send a password reset link via email | Public |
 | `POST` | `/reset-password/:token` | Reset password with a token | Public |
 
-**Register — `POST /register`**
+**Register: `POST /register`**
 ```json
 {
   "namaLengkap": "Budi Santoso",
@@ -271,7 +271,7 @@ Authorization: Bearer <access_token>
 }
 ```
 
-**Login — `POST /login`**
+**Login: `POST /login`**
 ```json
 // Request
 { "email": "budi@example.com", "password": "password123" }
@@ -287,7 +287,7 @@ Authorization: Bearer <access_token>
 }
 ```
 
-**Refresh Token — `POST /refresh-token`**
+**Refresh Token: `POST /refresh-token`**
 ```json
 // Request
 { "refreshToken": "eyJhbGciOi..." }
@@ -346,7 +346,7 @@ Authorization: Bearer <access_token>
 | `PATCH` | `/transaksi/:id/status` | Change order status | Admin, Cashier |
 | `GET` | `/transaksi/:id/pdf` | Generate a PDF receipt | Authenticated |
 
-**Checkout — `POST /checkout`**
+**Checkout: `POST /checkout`**
 ```json
 {
   "isiKeranjang": [
@@ -384,7 +384,7 @@ Authorization: Bearer <access_token>
 | `PUT` | `/profil/alamat/:alamatId` | Edit an address | Authenticated |
 | `DELETE` | `/profil/alamat/:alamatId` | Delete an address | Authenticated |
 
-**Update Profile — `PUT /profil` (form-data)**
+**Update Profile: `PUT /profil` (form-data)**
 
 | Field | Type | Description |
 |---|---|---|
@@ -463,7 +463,7 @@ const socket = io("https://stokaja-backend-production.up.railway.app", {
 This project is deployed on [Railway](https://railway.app).
 
 **Important notes when deploying:**
-1. **No Build Command needed** — A pure Express.js application does not require a build process. Leave the Build Command empty in Railway Settings, or fill it with `echo "No build needed"`.
+1. **No Build Command needed**: A pure Express.js application does not require a build process. Leave the Build Command empty in Railway Settings, or fill it with `echo "No build needed"`.
 2. **Start Command:** `npm start` (which runs `node server.js`).
 3. **Environment Variables:** Make sure all variables in the [Environment Variables](#environment-variables) section are set in the Railway **Variables** tab
 
